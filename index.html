@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Arcade Automat</title>
+    <!-- NES-style CSS für den genialen 8-Bit-Look -->
+    <link href="https://unpkg.com/nes.css/css/nes.min.css" rel="stylesheet" />
+    <!-- Retro Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="arcade-cabinet">
+        <!-- Der obere Leuchtkasten des Automaten -->
+        <div class="arcade-header">
+            <h1 class="nes-text is-warning">ARCADE</h1>
+        </div>
+
+        <!-- Der Bildschirm -->
+        <div class="arcade-screen">
+            
+            <!-- Startbildschirm / Menü -->
+            <div id="startMenu" class="menu-content">
+                <p class="nes-text is-primary">WÄHLE EIN SPIEL:</p>
+                <button class="nes-btn is-primary btn-block" onclick="switchGame('snake')">SNAKE</button>
+                <button class="nes-btn is-success btn-block" onclick="switchGame('invaders')">SPACE INVADERS</button>
+                <button class="nes-btn is-warning btn-block" onclick="switchGame('memory')">ANIMAL MEMORY</button>
+            </div>
+
+            <!-- Spiel 1: Snake (Canvas) -->
+            <canvas id="snakeCanvas" width="400" height="400" style="display: none;"></canvas>
+
+            <!-- Spiel 2: Space Invaders (Canvas) -->
+            <canvas id="invadersCanvas" width="400" height="400" style="display: none;"></canvas>
+
+            <!-- Spiel 3: Memory (HTML-Gitter) -->
+            <div id="memoryGame" style="display: none;">
+                <p class="nes-text is-error">Versuche: <span id="triesCount">0</span></p>
+                <div id="memoryGrid" class="memory-grid"></div>
+            </div>
+
+        </div>
+
+        <!-- Das Kontrollpanel (Buttons) des Automaten -->
+        <div class="arcade-controls">
+            <button class="nes-btn is-error" onclick="showMenu()">HAUPTMENÜ</button>
+        </div>
+    </div>
+
+    <!-- Spiele-Logiken laden -->
+    <script src="snake.js"></script>
+    <script src="invaders.js"></script>
+    <script src="memory.js"></script>
+    <!-- Hauptsteuerung laden -->
+    <script src="app.js"></script>
+</body>
+</html>
